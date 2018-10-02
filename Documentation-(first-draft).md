@@ -36,7 +36,7 @@ Reducing the significant digits might lead to
 - and other problems
 
 –set-c-precision=5 and –set-c-precision=1 (the green line of the road axis is not in the middle any more)
-  ![](https://homepage.boku.ac.at/jokalliauer/Internet/Scour/LageHigh.png) ![](https://homepage.boku.ac.at/jokalliauer/Internet/Scour/LageLow.png)
+![](https://homepage.boku.ac.at/jokalliauer/Internet/Scour/LageHigh.png) ![](https://homepage.boku.ac.at/jokalliauer/Internet/Scour/LageLow.png)
 (CC-BY-SA 4.0: [Johannes Kalliauer]( https://commons.wikimedia.org/wiki/User:JoKalliauer), [details]( https://commons.wikimedia.org/wiki/File:LageplanStrasse.svg))
 
 
@@ -117,13 +117,13 @@ Librsvg is one common Renderer-library (used by most Linux-SVG-Viewers or by Wik
 If your svgs are only rendered by Inkscape, Google Chrome, Firefox or other software that processes common SVG correctly, you can use `--no-renderer-workaround` which reduces the file-size.
 
 Left `--render-workaround`, right `--no-renderer-workaround` (both are rendered by Wikimedia)
-  
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Latin_letter_K%C4%B8_%28kra%29.svg/512px-Latin_letter_K%C4%B8_%28kra%29.svg.png) ![](https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Latin_letter_K%C4%B8_%28kra%29_RSVG-BUG.svg/512px-Latin_letter_K%C4%B8_%28kra%29_RSVG-BUG.svg.png)
 (Public Domain: [details&source(left)](https://commons.wikimedia.org/wiki/File:Latin_letter_K%C4%B8_(kra).svg) [details&source(right)](https://commons.wikimedia.org/wiki/File:Latin_letter_K%C4%B8_(kra)_RSVG-BUG.svg)
 
 ----
-
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/CIA_WorldFactBook-Political_world_pdf2svg.svg/512px-CIA_WorldFactBook-Political_world_pdf2svg.svg.png)![](https://upload.wikimedia.org/wikipedia/commons/thumb/archive/5/54/20180505185329%21CIA_WorldFactBook-Political_world_pdf2svg.svg/512px-CIA_WorldFactBook-Political_world_pdf2svg.svg.png)
   
-(Public Domain: [details, source]( https://commons.wikimedia.org/wiki/File:CIA_WorldFactBook-Political_world_pdf2svg.svg))
+(Public Domain: [details, source](https://commons.wikimedia.org/wiki/File:CIA_WorldFactBook-Political_world_pdf2svg.svg))
 
 Problems:
 - wrong rendering by librsvg if `--no-renderer-workaround` is chosen.
