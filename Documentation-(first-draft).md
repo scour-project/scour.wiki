@@ -1,3 +1,4 @@
+
 # Options:
     --version                      show program's version number and exit
     -h, --help                     show this help message and exit
@@ -10,7 +11,9 @@
 # Optimization:
 Optimization is about the processing/modifying/simplifying of the content of the file.
 
-    --set-precision=NUM          set number of significant digits (default: 5)
+##    --set-precision=NUM
+**set number of significant digits (default: 5)**
+
 It is possible to reduce the reduce the accuracy to reduce the file-size.
 Reducing the significant digits might lead to
 - misplaced objects
@@ -28,7 +31,9 @@ If you want to reduce the file-size, or simplify the file, you can reduce –set
 
 
 
-    --set-c-precision=NUM        set number of significant digits for control points (default: same as '--set-precision')
+##    --set-c-precision=NUM
+**set number of significant digits for control points (default: same as '--set-precision')**
+
 This option is similar to `–set-precision`, and therefore the value is per default the same as defined in `--set-precision`.
 
 Reducing the significant digits might lead to
@@ -36,62 +41,71 @@ Reducing the significant digits might lead to
 - and other problems
 
 –set-c-precision=5 and –set-c-precision=1 (the green line of the road axis is not in the middle any more)
-![](https://homepage.boku.ac.at/jokalliauer/Internet/Scour/LageHigh.png) ![](https://homepage.boku.ac.at/jokalliauer/Internet/Scour/LageLow.png)
+![](https://homepage.boku.ac.at/jokalliauer/Internet/Scour/LageHigh.png)
+![](https://homepage.boku.ac.at/jokalliauer/Internet/Scour/LageLow.png)
 (CC-BY-SA 4.0: [Johannes Kalliauer]( https://commons.wikimedia.org/wiki/User:JoKalliauer), [details]( https://commons.wikimedia.org/wiki/File:LageplanStrasse.svg))
 
 
-     --disable-simplify-colors    won't convert colors to #RRGGBB format
+##     --disable-simplify-colors
+**won't convert colors to #RRGGBB format**
+
 No Bugs known.
 
-Simplify colors converts the definition of the colors in the source code:
-`white``#fff`
-`yellow``#ff0`
-`fuchsia``#f0f`
-`black``#000`
-this reduces the file size.
+Simplify colors converts the definition of the colors in the source code:<br />
+`white`->`#fff`<br />
+`yellow`->`#ff0`<br />
+`fuchsia`->`#f0f`<br />
+`black`->`#000`<br />
+this reduces the file size.<br />
 If you prefer keeping color-names you can use `--disable-simplify-colors`.
 
-However aqua,gray,navy,silver,green,olive,teal,blue,lime,purple,maroon,red,cyan are always kept the same by scour since converting does not reduce file-size.
+However `aqua`,`gray`,`navy`,`silver`,`green`,`olive`,`teal`,`blue`,`lime`,`purple`,`maroon`,`red`,`cyan` are always kept the same by scour since converting does not reduce file-size.
 
-    --disable-style-to-xml       won't convert styles into XML attributes
+##    --disable-style-to-xml
+**won't convert styles into XML attributes**
+
 Using `--disable-style-to-xml` should not lead to any Bug.
-Currently known Bugs without `--disable-style-to-xml`: #176 (->CSS: #174)
+Currently known Bugs without `--disable-style-to-xml`: [#176](https://github.com/scour-project/scour/issues/176) (->CSS: [#174](https://github.com/scour-project/scour/issues/174))
 
 Per default scour converts style (f.e. ` style="fill:#ffff00;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.5"`) to xml-attributes (f.e. ` fill="#ff0" fill-rule="evenodd" stroke="#fff" stroke-width=".5"`) this can increase or decrease file-size.
 This can be disabled using `--disable-style-to-xml`.
 
 Bugs:
-- #176 (->CSS: #174) If `<style type="text/css">` is available, this can lead to change of the rendering if conflicting attribute-values are defined in `style=` an in ´<style`.
+- [#176](https://github.com/scour-project/scour/issues/176) (->CSS: [#174](https://github.com/scour-project/scour/issues/174)) If `<style type="text/css">` is available, this can lead to change of the rendering if conflicting attribute-values are defined in `style=` an in ´<style`.
 
-----
+##    --disable-group-collapsing
+**won't collapse `<g>` elements**
 
-    --disable-group-collapsing   won't collapse <g> elements
 Currently no Bugs known.
 
 Group-collapsing will reduce file-size.
 Disabling group-collapsing keeps existing groups as they are. This option should be used if you want that grouped objects, are kept grouped. (f.e. That you can move them together)
 
-    --create-groups              create <g> elements for runs of elements with identical attributes
+##    --create-groups
+**create `<g>` elements for runs of elements with identical attributes**
+
 Currently no Bugs knows.
-But some Renderer might render it wrongly afterwards #196
+But some Renderer might render it wrongly afterwards [#196](https://github.com/scour-project/scour/issues/196)
 
 Create-groups will reduce file-size in most cases.
 Example if a file has hundreds of green `<line`s it does not make sense to define every line with ` stroke=”green”`, therefore scour creates a `<g`roup that everything within that group is rendered ` stroke=”green”` and therefore has only to be defined once, this has also the advantage that changing the color of those lines can easily be done just by changing one value and it reduces the file-size.
 
 Problems:
-- #196 wrong rendering by Chrome when `--create-groups` is chosen.
+- [#196](https://github.com/scour-project/scour/issues/196) wrong rendering by Chrome when `--create-groups` is chosen.
 
-----
+##    --keep-editor-data
+**won't remove _Inkscape_, _Sodipodi_, _Adobe Illustrator_ or _Sketch_ elements and attributes**
 
-    --keep-editor-data           won't remove Inkscape, Sodipodi, Adobe Illustrator or Sketch elements and attributes
 Currently no Bugs know.
 
-`--keep-editor-data` are generally elements which are not rendered, they are used for editing (f.e aligning elements), such as: ` <sodipodi:guide`s or ` <inkscape:grid`s.
+`--keep-editor-data` are generally elements which are not rendered, they are used for editing (f.e help for aligning elements in editor), such as: ` <sodipodi:guide`s or ` <inkscape:grid`s.
 If you want to publish a picture you should remove those data and it reduces the file-size and makes the file SVG-DTD-valid, but if you prefer to edit the file further you should keep the editor data, also it won’t be a [W3C-SVG-DTD-valid]( https://validator.w3.org/) SVG-file. 
 
-    --keep-unreferenced-defs     won't remove elements within the defs container that are unreferenced
+##    --keep-unreferenced-defs
+**won't remove elements within the defs container that are unreferenced**
+
 Using `--keep-unreferenced-defs` should not lead to any Bug.
-Currently known Bugs without `--keep-unreferenced-defs`: #155 (->CSS: #174)
+Currently known Bugs without `--keep-unreferenced-defs`: [#155](https://github.com/scour-project/scour/issues/155) (->CSS: [#174](https://github.com/scour-project/scour/issues/174))
 
 Unreferenced Definitions are useless and should be cleaned up.
 A Definition, can for example be a color gradient of a rectangle going from black to white.
@@ -103,12 +117,13 @@ For Source-Code-Editors, who edit the file by hand with texteditors (without edi
 then they should use the option `--keep-unreferenced-defs`
 
 Bugs:
-- #155 (->CSS: #174) If `<style type="text/css">` is available, scour  might sees that a definition is not used in the regular SVG-Code, but it might occur that it is used in `<style type="text/css"`
+- [#155](https://github.com/scour-project/scour/issues/155) (->CSS: [#174](https://github.com/scour-project/scour/issues/174)) If `<style type="text/css">` is available, scour  might sees that a definition is not used in the regular SVG-Code, but it might occur that it is used in `<style type="text/css"`
 
-----
 
-    --renderer-workaround        work around various renderer bugs (currently only librsvg) (default)
-    --no-renderer-workaround     do not work around various renderer bugs (currently only librsvg)
+## --renderer-workaround and --no-renderer-workaround
+**--renderer-workaround        work around various renderer bugs (currently only librsvg) (default)**<br/>
+**--no-renderer-workaround     do not work around various renderer bugs (currently only librsvg)**
+
 Currently no Bugs known.
 But defining `--no-renderer-workaround` might lead that that a correct SVG-file is displayed wrong.
 
@@ -118,7 +133,7 @@ If your svgs are only rendered by Inkscape, Google Chrome, Firefox or other soft
 
 Left `--render-workaround`, right `--no-renderer-workaround` (both are rendered by Wikimedia)
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Latin_letter_K%C4%B8_%28kra%29.svg/512px-Latin_letter_K%C4%B8_%28kra%29.svg.png) ![](https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Latin_letter_K%C4%B8_%28kra%29_RSVG-BUG.svg/512px-Latin_letter_K%C4%B8_%28kra%29_RSVG-BUG.svg.png)
-(Public Domain: [details&source(left)](https://commons.wikimedia.org/wiki/File:Latin_letter_K%C4%B8_(kra).svg) [details&source(right)](https://commons.wikimedia.org/wiki/File:Latin_letter_K%C4%B8_(kra)_RSVG-BUG.svg)
+(Public Domain: [details&source(left)](https://commons.wikimedia.org/wiki/File:Latin_letter_K%C4%B8_(kra).svg) [details&source(right)](https://commons.wikimedia.org/wiki/File:Latin_letter_K%C4%B8_(kra)_RSVG-BUG.svg))
 
 ----
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/CIA_WorldFactBook-Political_world_pdf2svg.svg/512px-CIA_WorldFactBook-Political_world_pdf2svg.svg.png)![](https://upload.wikimedia.org/wikipedia/commons/thumb/archive/5/54/20180505185329%21CIA_WorldFactBook-Political_world_pdf2svg.svg/512px-CIA_WorldFactBook-Political_world_pdf2svg.svg.png)
@@ -128,25 +143,25 @@ Left `--render-workaround`, right `--no-renderer-workaround` (both are rendered 
 Problems:
 - wrong rendering by librsvg if `--no-renderer-workaround` is chosen.
 
-  SVG document:
+#  SVG document:
 This topic does not change the content that is rendered it is about the options how the file is displayed/formatted.
 
-----
+##    --strip-xml-prolog
+**won't output the XML prolog (`<?xml ?>`)**
 
-    --strip-xml-prolog           won't output the XML prolog (<?xml ?>)
 Currently no Bugs know.
 But enabling `--strip-xml-prolog` might lead to not rendering the file.
 
-A XML prolog is a processing instruction[Wikipedia](https://en.wikipedia.org/wiki/Processing_Instruction) defines the Syntax-version of the Extensible Markup Language[Wikipedia](https://en.wikipedia.org/wiki/XML) and the encoding.
+A XML prolog is a processing instruction ([Wikipedia](https://en.wikipedia.org/wiki/Processing_Instruction)) defines the Syntax-version of the Extensible Markup Language ([Wikipedia](https://en.wikipedia.org/wiki/XML)) and the encoding.
 `--strip-xml-prolog` removes the `<?xml version="1.0" encoding="UTF-8"?>` at the beginning, which is not recommended also it reduces the file size
 
 Problems:
 - Some renderer/browser might not display the file if does not include `<?xml version="1.0" encoding="UTF-8"`.
 
-----
+## --remove-titles and --remove-descriptions
+**--remove-titles              remove <title> elements**<br />
+**--remove-descriptions        remove <desc> elements**
 
-    --remove-titles              remove <title> elements
-    --remove-descriptions        remove <desc> elements
 No Bugs known.
 
 Some viewer display the title instead of the filename if a SVG-Title is available.
@@ -154,20 +169,26 @@ Titles are added on purpose by the editor of the file to name the SVG-file or to
 Descriptions are added on purpose by the editor and contain information about the file or some tags/elements, sometimes also Autor and License is saved there.
 If the file is just for viewing and not for further editing you can `--remove-titles` and/or `--remove-descriptions` to reduce file-size.
 
-    --remove-metadata            remove <metadata> elements (which may contain license/author information etc.)
+## --remove-metadata
+**remove <metadata> elements (which may contain license/author information etc.)**
+
 No Bugs known.
 
 Removing metadata might be a copyright infringement, since metadata should contain information about the authors the license, the rights, the permission, the source, the creation date,… .
 Inkscape always saves metadata, even if it is empty, in such cases it is save to `--remove-metadata`.
 `--remove-metadata` is necessary to get a [W3C-SVG-DTD-valid]( https://validator.w3.org/) SVG-file.
 
-    --remove-descriptive-elements remove <title>, <desc> and <metadata> elements
+## --remove-descriptive-elements
+**remove <title>, <desc> and <metadata> elements**
+
 No Bugs know.
 
 For reducing file-size you can ´ --remove-descriptive-elements` which is identical with ` --remove-titles --remove-descriptions --remove-metadata`.
 Explanation of the three individual options can be read above.
  
-    --enable-comment-stripping   remove all comments (<!-- -->)
+## --enable-comment-stripping
+**remove all comments (`<!--` `-->`)**
+
 No Bugs known.
 
 SVG files can contain text comments that are only visible when looking at the file in a text editor. They are irrelevant for rendering of a file but can have informational value
@@ -181,7 +202,8 @@ Comments are used for several reasons:
 
 If you don’t need the comments and want to reduce the file-size you can `--enable-comment-stripping`.
 
-    --disable-embed-rasters      won't embed rasters as base64-encoded data
+## --disable-embed-rasters
+**won't embed rasters as base64-encoded data**
 No Bugs known.
 But `--disable-embed-raster` might lead that external files are not included.
 
@@ -191,7 +213,9 @@ If you plan to edit the PNG/JPEG externally (f.e. with Gimp) and you always want
 Scour cannot embed SVGs (possible, but not implemented, since it is very uncommon), this can be done other software such as Inkscape.
 
 
-    --enable-viewboxing          changes document width/height to 100%/100% and creates viewbox coordinates
+## --enable-viewboxing
+**changes document width/height to 100%/100% and creates viewbox coordinates**
+
 No Bugs known.
 
 `--enable-viewboxing` will change the size of the preview (in common browsers& by Wikimedia, but f.e. not by Inkscape) if no `viewBox=` is available, if a `viewBox=`is available, this option does not change anything, and the preview will be the same.
@@ -205,14 +229,16 @@ There are four possible options:
 4) `viewBox=` and `width=”…” height=”…”` are defined (Only the part in `viewBox` is shown, and it is scaled down (centered and kept aspect ratio) to fit into `width=”…”` and `height=”…”`): this option does not change anything
 
 
-  Output formatting:
+#  Output formatting:
 This does define how the svg is formatted in the source-code.
 Output formation does not change any content, it is just how the code is presented/saved.
 If you just use SVG-editors such as Inkscape you will only notice the difference in the size of the file.
 
-    --indent=TYPE                indentation of the output: none, space, tab (default: space)
-    --nindent=NUM                depth of the indentation, i.e. number of spaces/tabs: (default: 1)
-    --no-line-breaks             do not create line breaks in output(also disables indentation; might be overridden by xml:space="preserve")
+## --indent=TYPE and --nindent=NUM and --no-line-breaks
+**--indent=TYPE                indentation of the output: none, space, tab (default: space)**
+**--nindent=NUM                depth of the indentation, i.e. number of spaces/tabs: (default: 1)**
+**--no-line-breaks             do not create line breaks in output(also disables indentation; might be overridden by `xml:space="preserve"`)**
+
 No Bugs known.
 
 For source-code-editors indentation is a very helpful tool to have a human-readable SVG-structure.
@@ -226,7 +252,9 @@ If you like indents and how many is upon you.
 
 If a file contains ` xml:space="preserve"` scour will not change the white spaces since it is unwanted, see next point how to bypass this problem.
 
-    --strip-xml-space            strip the xml:space="preserve" attribute from the root SVG element
+## --strip-xml-space
+**strip the xml:space="preserve" attribute from the root SVG element**
+
 Known Bugs: (Will be reported soon)
 
 The attribute ` xml:space="preserve"` means that the white spaces (spaces, tabs, line breaks) should be kept in place and with the same amount. Therefore, this option overwrites the indentformat described above.
@@ -242,22 +270,24 @@ Bugs:
 Even if they are not essential, ` id=”…”`-names can be very helpful for labeling, in maps for example they can be used for labeling `<path` with the name of the according region/country, and should neither be removed nor shortened.
 
 
-    --enable-id-stripping        remove all unreferenced IDs
-    --shorten-ids                shorten all IDs to the least number of letters possible
-Bugs: #164 (->CSS # 174)
-Issues: #186
+## --enable-id-stripping and --shorten-ids
+**--enable-id-stripping        remove all unreferenced IDs**<br />
+**--shorten-ids                shorten all IDs to the least number of letters possible**
+
+Bugs: [#164](https://github.com/scour-project/scour/issues/164) (->CSS [#174](https://github.com/scour-project/scour/issues/174))<br />
+Issues: [#186](https://github.com/scour-project/scour/issues/174)
 
 There are two kinds of ` id`s, some of them are essential for rendering, others are just labels.
 If an `id` is not essential it will be removed with the option `--enable-id-stripping`. (Later it is explained how you can define exceptions.)
 If an `id` is kept, it can be shortened with `--shorten-ids`, which will reduce file size in most cases.
 
 Bugs and Issues:
-- #164 If `<style type="text/css">` is available, it can occur that `--enable-id-stripping` or `--shorten-ids` (or both) lead to breaking the file.
-- #186 If a svg-file already contains (many) shorten-ids it can happen that `--shorten-ids` increases the file-size. (Then do not activate `--shorten-ids`.) 
+- [#164](https://github.com/scour-project/scour/issues/164) If `<style type="text/css">` is available, it can occur that `--enable-id-stripping` or `--shorten-ids` (or both) lead to breaking the file.
+- [#186](https://github.com/scour-project/scour/issues/186) If a svg-file already contains (many) shorten-ids it can happen that `--shorten-ids` increases the file-size. (Then do not activate `--shorten-ids`.) 
 
-----
+## --shorten-ids-prefix=PREFIX
+**add custom prefix to shortened IDs**
 
-    --shorten-ids-prefix=PREFIX  add custom prefix to shortened IDs
 No Bugs known.
 
 This option only works with `--shorten-ids`.
@@ -267,7 +297,9 @@ This option is only helpful for specific tasks, if you don’t understand it, yo
 It can be helpful if you want to merge two files manually (with a text-editor) together: Since `id` have to be unique, Copy-Pasting will lead to errors, therefore you define two different prefix for both files and so it can be achieve unique ids.
 If you want to minimize the file-size, this can be used as a workaround for issue #186. (first time running with `--shorten-ids-prefix`, second time without)
 
-    --protect-ids-noninkscape    don't remove IDs not ending with a digit
+##    --protect-ids-noninkscape
+**don't remove IDs not ending with a digit**
+
 No Bugs known.
 
 Inkscape labels all tags with `id`s (f.e. `id="path6843"`) and all of them end with a digit.
@@ -275,7 +307,9 @@ Most labels by humans end with a letter (f.e. ` id="Nigeria:Taraba_State"`, ` id
 Labels created by `--shorten-ids` only contain letters.
 Since `id="path6843"` is in most cases without meaning, it makes sense to remove/shorten such ids.
 
-    --protect-ids-list=LIST      don't remove IDs given in this comma-separated list
+##    --protect-ids-list=LIST
+**don't remove IDs given in this comma-separated list**
+
 No Bugs known.
 
 You can protect specific ids, to not be shortened/removed.
@@ -283,17 +317,21 @@ This can be helpful f.e. if it contains specific definitions which are not neede
 f.e. if you use `--protect-ids-list=blur1,blur2,blur3,blur4`, then blur1, blur2, blur3 and blur4 will be kept also they may not be used.
 This option is only helpful for specific tasks, if you don’t understand it, you won’t need it.
 
-    --protect-ids-prefix=PREFIX  don't remove IDs starting with the given prefix
+##    --protect-ids-prefix=PREFIX
+**don't remove IDs starting with the given prefix**
+
 No Bugs known.
 
 You can protect ids with a specific prefix.
 f.e. You are interested in a specific element you name it `id=LetsTrySomething1` the next you call `id=LetsTrySomething2`, then you can keep those id-names by specifying ` --protect-ids-prefix=LetsTrySomething` (This will also protect `id=LetsTrySomethingElse1`.).
 This option is only helpful for specific tasks, if you don’t understand it, you won’t need it.
 
-  SVG compatibility checks:
+#  SVG compatibility checks:
 This topic is about checks if the file is SVG-1.1-valid.
 
-    --error-on-flowtext          exit with error if the input SVG uses non-standard flowing text (only warn by default)
+##    --error-on-flowtext
+**exit with error if the input SVG uses non-standard flowing text (only warn by default)**
+
 Enhancements: (Will be reported soon)
 
 Inkscape uses `<flowRoot`-tags which will get a SVG-feature in future, it is suggested by the unpublished SVG version 1.2. The last published version of SVG is 1.1. The [last working draft]( https://www.w3.org/TR/SVG12/) of SVG 1.2 is more than 10 years ago (April 2005).
