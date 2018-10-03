@@ -7,12 +7,17 @@
     -i INPUT.SVG                   alternative way to specify input filename
     -o OUTPUT.SVG                  alternative way to specify output filename
 
+Bugs:
+* [#158](https://github.com/scour-project/scour/issues/158) Cyrillic characters in filename not suported
+
 
 # Optimization:
 Optimization is about the processing/modifying/simplifying of the content of the file.
 
 ##    --set-precision=NUM
 **set number of significant digits (default: 5)**
+
+Enhancements: [#139](https://github.com/scour-project/scour/issues/139)
 
 It is possible to reduce the reduce the accuracy to reduce the file-size.
 Reducing the significant digits might lead to
@@ -29,7 +34,8 @@ If you want to reduce the file-size, or simplify the file, you can reduce –set
   
 (CC-BY-SA 3.0: [Niabot](https://commons.wikimedia.org/wiki/User:Niabot), [details](https://commons.wikimedia.org/wiki/File:Dojikko2.3.svg))
 
-
+Enhancements:
+- [#139](https://github.com/scour-project/scour/issues/139) Allow `--set-precision 3.8` (now not supported)
 
 ##    --set-c-precision=NUM
 **set number of significant digits for control points (default: same as '--set-precision')**
@@ -77,21 +83,27 @@ Bugs:
 **won't collapse `<g>` elements**
 
 Currently no Bugs known.
+Enhancements: [#130](https://github.com/scour-project/scour/issues/130)
 
 Group-collapsing will reduce file-size.
 Disabling group-collapsing keeps existing groups as they are. This option should be used if you want that grouped objects, are kept grouped. (f.e. That you can move them together)
+
+Enhancements:
+- [#130](https://github.com/scour-project/scour/issues/130) remove transforms on group
 
 ##    --create-groups
 **create `<g>` elements for runs of elements with identical attributes**
 
 Currently no Bugs knows.
 But some Renderer might render it wrongly afterwards [#196](https://github.com/scour-project/scour/issues/196)
+Enhancements: [#204](https://github.com/scour-project/scour/issues/204)
 
 Create-groups will reduce file-size in most cases.
 Example if a file has hundreds of green `<line`s it does not make sense to define every line with ` stroke=”green”`, therefore scour creates a `<g`roup that everything within that group is rendered ` stroke=”green”` and therefore has only to be defined once, this has also the advantage that changing the color of those lines can easily be done just by changing one value and it reduces the file-size.
 
-Problems:
+Problems and Enhancements:
 - [#196](https://github.com/scour-project/scour/issues/196) wrong rendering by Chrome when `--create-groups` is chosen.
+- [#204](https://github.com/scour-project/scour/issues/204) no grouping occours
 
 ##    --keep-editor-data
 **won't remove _Inkscape_, _Sodipodi_, _Adobe Illustrator_ or _Sketch_ elements and attributes**
@@ -104,8 +116,8 @@ If you want to publish a picture you should remove those data and it reduces the
 ##    --keep-unreferenced-defs
 **won't remove elements within the defs container that are unreferenced**
 
-Using `--keep-unreferenced-defs` should not lead to any Bug.
-Currently known Bugs without `--keep-unreferenced-defs`: [#155](https://github.com/scour-project/scour/issues/155) (->CSS: [#174](https://github.com/scour-project/scour/issues/174))
+Known Bugs with `--keep-unreferenced-defs`: [#203](https://github.com/scour-project/scour/issues/203)
+Known Bugs without `--keep-unreferenced-defs`: [#155](https://github.com/scour-project/scour/issues/155) (->CSS: [#174](https://github.com/scour-project/scour/issues/174))
 
 Unreferenced Definitions are useless and should be cleaned up.
 A Definition, can for example be a color gradient of a rectangle going from black to white.
@@ -118,6 +130,7 @@ then they should use the option `--keep-unreferenced-defs`
 
 Bugs:
 - [#155](https://github.com/scour-project/scour/issues/155) (->CSS: [#174](https://github.com/scour-project/scour/issues/174)) If `<style type="text/css">` is available, scour  might sees that a definition is not used in the regular SVG-Code, but it might occur that it is used in `<style type="text/css"`
+- [#203](https://github.com/scour-project/scour/issues/203) (Pull: [#207](https://github.com/scour-project/scour/pull/207)) In combination with `--enable-id-stripping`: leads to a wrong referencing on `id`s.
 
 
 ## --renderer-workaround and --no-renderer-workaround
@@ -272,8 +285,9 @@ Bugs:
 **--enable-id-stripping        remove all unreferenced IDs**<br />
 **--shorten-ids                shorten all IDs to the least number of letters possible**
 
-Bugs: [#164](https://github.com/scour-project/scour/issues/164) (->CSS [#174](https://github.com/scour-project/scour/issues/174))<br />
-Issues: [#186](https://github.com/scour-project/scour/issues/174)
+Bugs with `--enable-id-stripping`: [#164](https://github.com/scour-project/scour/issues/164) (->CSS [#174](https://github.com/scour-project/scour/issues/174)); [#203](https://github.com/scour-project/scour/issues/203) (Pull: [#207](https://github.com/scour-project/scour/pull/207))
+Bugs with `--shorten-ids`: [#164](https://github.com/scour-project/scour/issues/164) (->CSS [#174](https://github.com/scour-project/scour/issues/174))
+Issues with `--shorten-ids`: [#186](https://github.com/scour-project/scour/issues/174)
 
   ID attributes:
 ` id=”…”`-names are unique identifier to access a certain element and can be essential in svgs.
@@ -287,6 +301,7 @@ If an `id` is kept, it can be shortened with `--shorten-ids`, which will reduce 
 Bugs and Issues:
 - [#164](https://github.com/scour-project/scour/issues/164) If `<style type="text/css">` is available, it can occur that `--enable-id-stripping` or `--shorten-ids` (or both) lead to breaking the file.
 - [#186](https://github.com/scour-project/scour/issues/186) If a svg-file already contains (many) shorten-ids it can happen that `--shorten-ids` increases the file-size. (Then do not activate `--shorten-ids`.) 
+- [#203](https://github.com/scour-project/scour/issues/203) (Pull: [#207](https://github.com/scour-project/scour/pull/207)) In combination with `--keep-unreferenced-defs`: leads to a wrong referencing on `id`s.
 
 ## --shorten-ids-prefix=PREFIX
 **add custom prefix to shortened IDs**
@@ -351,3 +366,41 @@ If a flowtext contains text it is the best thing to convert it with Inkscape[exp
 
 Enhancements:
 - [#203](https://github.com/scour-project/scour/issues/213) remove empty flowtext
+
+----
+
+# Bugreporting
+
+If scour breaks a file you might should start with a save-mode-run:
+
+    scour -i input.svg -o output.svg --disable-simplify-colors --disable-style-to-xml  --disable-group-collapsing --keep-editor-data --keep-unreferenced-defs --protect-ids-noninkscape  --disable-embed-rasters --set-precision=8 --set-c-precision=8
+
+Bugs occouring in the save-mode:
+* [#198](https://github.com/scour-project/scour/issues/198) [#202](https://github.com/scour-project/scour/issues/202) objects disappear
+* [#211](https://github.com/scour-project/scour/issues/211) a part of the path gets a black fill
+
+If you see another bug can report a [new issue](https://github.com/scour-project/scour/issues/new)
+
+If a bug does not occour in the save mode you might should try the default options:
+
+    scour input.svg output.svg
+this is identical to:
+
+    scour -i input.svg -o output2.svg --set-precision=5 --set-c-precision=5 --renderer-workaround --indent=space --nindent=1
+If the bug is occouring in the default mode, check which of the options is reponsible for the bug and check the bugreports in the according sectors.
+If the bug is still not occouring you can try to add further options to get the bug and check the bugreports in the according sector.
+
+The maximal version of Optimizing is:
+
+    scour -i input.svg -o output.svg --enable-comment-stripping --strip-xml-space --remove-metadata --renderer-workaround --remove-descriptions --enable-id-stripping --shorten-ids --set-precision=5 --set-c-precision=5 --create-groups --remove-descriptive-elements --remove-titles  --enable-viewboxing
+
+If you just want to minimize the file-size you might try:
+
+    scour -i input.svg -o output.svg --enable-comment-stripping --remove-titles --remove-descriptions --disable-embed-rasters --strip-xml-space  --create-groups --remove-metadata --remove-descriptive-elements --enable-id-stripping --shorten-ids --set-precision=3 --set-c-precision=2 --error-on-flowtext --no-line-breaks --indent=none --no-renderer-workaround
+but this can lead to inaccurat rendering or even bugs.
+
+----
+
+# Suggesting Enhancements:
+You can suggest enhancements, with creating a [new issue](https://github.com/scour-project/scour/issues/new). But please consider that everyone is woking voluntary for this project and therefore implementing can take time or might get refused.<br/>
+Otherwhise you can also try other SVG-tools such as [svgo](https://github.com/svg/svgo) or [svgcleaner](https://github.com/RazrFalcon/svgcleaner).
