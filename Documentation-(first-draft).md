@@ -42,7 +42,7 @@ Reducing the significant digits might lead to
 
 –set-c-precision=5 and –set-c-precision=1 (the green line of the road axis is not in the middle any more)
 ![](https://homepage.boku.ac.at/jokalliauer/Internet/Scour/LageHigh.png)
-![](https://homepage.boku.ac.at/jokalliauer/Internet/Scour/LageLow.png)
+![](https://homepage.boku.ac.at/jokalliauer/Internet/Scour/LageLow.png)<br/>
 (CC-BY-SA 4.0: [Johannes Kalliauer]( https://commons.wikimedia.org/wiki/User:JoKalliauer), [details]( https://commons.wikimedia.org/wiki/File:LageplanStrasse.svg))
 
 
@@ -255,20 +255,18 @@ If a file contains ` xml:space="preserve"` scour will not change the white space
 ## --strip-xml-space
 **strip the xml:space="preserve" attribute from the root SVG element**
 
-Known Bugs: (Will be reported soon)
+Known Bugs: [#212](https://github.com/scour-project/scour/issues/212)
 
 The attribute ` xml:space="preserve"` means that the white spaces (spaces, tabs, line breaks) should be kept in place and with the same amount. Therefore, this option overwrites the indentformat described above.
 If you would like to ignore ` xml:space="preserve"` in the root-`<svg`-tag you should add the option `--strip-xml-space`. Child-`<svg`-tags [example]( https://commons.wikimedia.org/wiki/File:Dzia%C5%82anie_d%C5%82awika_przeciwzwarciowego_1_Workaround.svg) won’t get changed with this option.
 The meaning of `xml:space`-Attribute is explained [by Mozilla]( https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/xml:space)
 
 Bugs:
-- If ` xml:space="preserve"` is in the root-`<svg`-tag and is essential in a `<text`-tag, without redefinition, the text will be rendered with less spaces.
+- [#212](https://github.com/scour-project/scour/issues/212) If ` xml:space="preserve"` is in the root-`<svg`-tag and is essential in a `<text`-tag, without redefinition, the text will be rendered with less spaces.
 
-  ID attributes:
-` id=”…”`-names are unique identifier to access a certain element and can be essential in svgs.
-
-Even if they are not essential, ` id=”…”`-names can be very helpful for labeling, in maps for example they can be used for labeling `<path` with the name of the according region/country, and should neither be removed nor shortened.
-
+![](https://user-images.githubusercontent.com/15687581/46360184-318e2680-c66b-11e8-82ad-6e65f053ce81.png)
+![](https://user-images.githubusercontent.com/15687581/46360189-37840780-c66b-11e8-857b-16da69804905.png)<br />
+(License:cc-by-sa-3.0; Author: [Ra'ike](https://de.wikipedia.org/wiki/Benutzerin:Ra%27ike); [source](https://commons.wikimedia.org/wiki/File:Alloy_cooling_curves_mixed_crystals.svg))
 
 ## --enable-id-stripping and --shorten-ids
 **--enable-id-stripping        remove all unreferenced IDs**<br />
@@ -276,6 +274,11 @@ Even if they are not essential, ` id=”…”`-names can be very helpful for la
 
 Bugs: [#164](https://github.com/scour-project/scour/issues/164) (->CSS [#174](https://github.com/scour-project/scour/issues/174))<br />
 Issues: [#186](https://github.com/scour-project/scour/issues/174)
+
+  ID attributes:
+` id=”…”`-names are unique identifier to access a certain element and can be essential in svgs.
+
+Even if they are not essential, ` id=”…”`-names can be very helpful for labeling, in maps for example they can be used for labeling `<path` with the name of the according region/country, and should neither be removed nor shortened.
 
 There are two kinds of ` id`s, some of them are essential for rendering, others are just labels.
 If an `id` is not essential it will be removed with the option `--enable-id-stripping`. (Later it is explained how you can define exceptions.)
@@ -332,7 +335,7 @@ This topic is about checks if the file is SVG-1.1-valid.
 ##    --error-on-flowtext
 **exit with error if the input SVG uses non-standard flowing text (only warn by default)**
 
-Enhancements: (Will be reported soon)
+Enhancements: [#203](https://github.com/scour-project/scour/issues/213)
 
 Inkscape uses `<flowRoot`-tags which will get a SVG-feature in future, it is suggested by the unpublished SVG version 1.2. The last published version of SVG is 1.1. The [last working draft]( https://www.w3.org/TR/SVG12/) of SVG 1.2 is more than 10 years ago (April 2005).
 Flowtext is hardly supported: browsers won’t render it and librsvg (as used in Wikimedia and on most linux-Computers) mostly show black rectangles.
@@ -347,4 +350,4 @@ If a flowtext contains text it is the best thing to convert it with Inkscape[exp
 
 
 Enhancements:
-- remove empty flowtext
+- [#203](https://github.com/scour-project/scour/issues/213) remove empty flowtext
