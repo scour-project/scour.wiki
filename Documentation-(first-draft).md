@@ -172,8 +172,8 @@ Problems:
 - Some renderer/browser might not display the file if does not include `<?xml version="1.0" encoding="UTF-8"`.
 
 ## --remove-titles and --remove-descriptions
-**--remove-titles              remove <title> elements**<br />
-**--remove-descriptions        remove <desc> elements**
+**--remove-titles              remove `<title>` elements**<br />
+**--remove-descriptions        remove `<desc>` elements**
 
 No Bugs known.
 
@@ -183,7 +183,7 @@ Descriptions are added on purpose by the editor and contain information about th
 If the file is just for viewing and not for further editing you can `--remove-titles` and/or `--remove-descriptions` to reduce file-size.
 
 ## --remove-metadata
-**remove <metadata> elements (which may contain license/author information etc.)**
+**remove `<metadata>` elements (which may contain license/author information etc.)**
 
 No Bugs known.
 
@@ -192,7 +192,7 @@ Inkscape always saves metadata, even if it is empty, in such cases it is save to
 `--remove-metadata` is necessary to get a [W3C-SVG-DTD-valid]( https://validator.w3.org/) SVG-file.
 
 ## --remove-descriptive-elements
-**remove <title>, <desc> and <metadata> elements**
+**remove `<title>`, `<desc>` and `<metadata>` elements**
 
 No Bugs know.
 
