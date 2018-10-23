@@ -80,19 +80,19 @@ Bugs:
 - [#176](https://github.com/scour-project/scour/issues/176) (->CSS: [#174](https://github.com/scour-project/scour/issues/174)) If `<style type="text/css">` is available, this can lead to change of the rendering if conflicting attribute-values are defined in `style=` an in ´<style`.
 
 ##    --disable-group-collapsing
-**won't collapse `<g></g>` elements**
+**won't collapse `<g>` elements**
 
-Currently no Bugs known.
-Enhancements: [#124](https://github.com/scour-project/scour/issues/124); [#130](https://github.com/scour-project/scour/issues/130); [#215](https://github.com/scour-project/scour/issues/215)
-
+Currently no Bugs known.<br/>
+Enhancements: [#124](https://github.com/scour-project/scour/issues/124); [#130](https://github.com/scour-project/scour/issues/130); [#215](https://github.com/scour-project/scour/issues/215); [#216](https://github.com/scour-project/scour/issues/216)
 
 Group-collapsing will reduce file-size.
 Disabling group-collapsing keeps existing groups as they are. This option should be used if you want that grouped objects, are kept grouped. (f.e. That you can move them together)
 
 Enhancements:
-- [#124](https://github.com/scour-project/scour/issues/124) collapse multiple `<g></g>` elements
+- [#124](https://github.com/scour-project/scour/issues/124) collapse multiple `<g>` elements
 - [#130](https://github.com/scour-project/scour/issues/130) remove transforms on group
 - [#215](https://github.com/scour-project/scour/issues/215) apply attributes to single tag in the group
+- [#216](https://github.com/scour-project/scour/issues/216) goups are collapsed also option --disable-group-collapsing is used
 
 ##    --create-groups
 **create `<g>` elements for runs of elements with identical attributes**
