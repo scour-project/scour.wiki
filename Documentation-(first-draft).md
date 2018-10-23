@@ -19,7 +19,7 @@ Optimization is about the processing/modifying/simplifying of the content of the
 
 Enhancements: [#139](https://github.com/scour-project/scour/issues/139)
 
-It is possible to reduce the reduce the accuracy to reduce the file-size.
+It is possible to reduce the accuracy to reduce the file-size.
 Reducing the significant digits might lead to
 - misplaced objects
 - objects with a different shape
@@ -80,16 +80,19 @@ Bugs:
 - [#176](https://github.com/scour-project/scour/issues/176) (->CSS: [#174](https://github.com/scour-project/scour/issues/174)) If `<style type="text/css">` is available, this can lead to change of the rendering if conflicting attribute-values are defined in `style=` an in ´<style`.
 
 ##    --disable-group-collapsing
-**won't collapse `<g>` elements**
+**won't collapse `<g></g>` elements**
 
 Currently no Bugs known.
-Enhancements: [#130](https://github.com/scour-project/scour/issues/130)
+Enhancements: [#124](https://github.com/scour-project/scour/issues/124); [#130](https://github.com/scour-project/scour/issues/130); [#215](https://github.com/scour-project/scour/issues/215)
+
 
 Group-collapsing will reduce file-size.
 Disabling group-collapsing keeps existing groups as they are. This option should be used if you want that grouped objects, are kept grouped. (f.e. That you can move them together)
 
 Enhancements:
+- [#124](https://github.com/scour-project/scour/issues/124) collapse multiple `<g></g>` elements
 - [#130](https://github.com/scour-project/scour/issues/130) remove transforms on group
+- [#215](https://github.com/scour-project/scour/issues/215) apply attributes to single tag in the group
 
 ##    --create-groups
 **create `<g>` elements for runs of elements with identical attributes**
