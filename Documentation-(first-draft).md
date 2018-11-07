@@ -323,10 +323,12 @@ If you want to minimize the file-size, this can be used as a workaround for issu
 
 No Bugs known.
 
+This option adds exceptions to the options `--shorten-ids` and `--enable-id-stripping`.
 Inkscape labels all tags with `id`s (f.e. `id="path6843"`) and all of them end with a digit.
 Most labels by humans end with a letter (f.e. ` id="Nigeria:Taraba_State"`, ` id="Ajdovščina"`, ` id="Bristol_Bay__AK"`[example](https://commons.wikimedia.org/wiki/File:USA_Counties.svg))
 Labels created by `--shorten-ids` only contain letters.
-Since `id="path6843"` is in most cases without meaning, it makes sense to remove/shorten such ids.
+Since `id="path6843"` is in most cases without meaning, it makes sense to remove/shorten such ids (ending with a digit), but keep all other(not ending wit a digit), therfore you can specify `--enable-id-stripping --shorten-ids --protect-ids-noninkscape`.
+Caution: Some id-names, not created by inkscape, also end with a digit, for example a postal code, this id-names will not be protected by this flag, and therefore might get removed, which might be unwanted.
 
 ##    --protect-ids-list=LIST
 **don't remove IDs given in this comma-separated list**
