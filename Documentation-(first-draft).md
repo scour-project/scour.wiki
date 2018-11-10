@@ -1,3 +1,6 @@
+//How can I create a table-of-conent in Markdown? (please help)
+:toc:
+:toc-title:
 
 # Options:
     --version                      show program's version number and exit
@@ -55,7 +58,8 @@ Reducing the significant digits might lead to
 ##     --disable-simplify-colors
 **won't convert colors to #RRGGBB format**
 
-No Bugs known.
+Using `--disable-simplify-colors` should not lead to any Bug.
+Bugs known if not defined: [#221](https://github.com/scour-project/scour/issues/221)
 
 Simplify colors converts the definition of the colors in the source code:<br />
 `white`->`#fff`<br />
@@ -67,17 +71,21 @@ If you prefer keeping color-names you can use `--disable-simplify-colors`.
 
 However `aqua`,`gray`,`navy`,`silver`,`green`,`olive`,`teal`,`blue`,`lime`,`purple`,`maroon`,`red`,`cyan` are always kept the same by scour since converting does not reduce file-size.
 
+Bugs:
+- [#221](https://github.com/scour-project/scour/issues/221) simplify-colors removes default value (overwrites CSS)
+
 ##    --disable-style-to-xml
 **won't convert styles into XML attributes**
 
 Using `--disable-style-to-xml` should not lead to any Bug.
-Currently known Bugs without `--disable-style-to-xml`: [#176](https://github.com/scour-project/scour/issues/176) (->CSS: [#174](https://github.com/scour-project/scour/issues/174))
+Currently known Bugs without `--disable-style-to-xml`: [#176](https://github.com/scour-project/scour/issues/176) (->CSS: [#174](https://github.com/scour-project/scour/issues/174)); [#221](https://github.com/scour-project/scour/issues/221)
 
 Per default scour converts style (f.e. ` style="fill:#ffff00;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.5"`) to xml-attributes (f.e. ` fill="#ff0" fill-rule="evenodd" stroke="#fff" stroke-width=".5"`) this can increase or decrease file-size.
 This can be disabled using `--disable-style-to-xml`.
 
 Bugs:
 - [#176](https://github.com/scour-project/scour/issues/176) (->CSS: [#174](https://github.com/scour-project/scour/issues/174)) If `<style type="text/css">` is available, this can lead to change of the rendering if conflicting attribute-values are defined in `style=` an in ´<style`.
+- [#221](https://github.com/scour-project/scour/issues/221) removes default value (overwrites CSS)
 
 ##    --disable-group-collapsing
 **won't collapse `<g>` elements**
@@ -373,7 +381,26 @@ Enhancements:
 - [#203](https://github.com/scour-project/scour/issues/213) remove empty flowtext
 
 ----
+# CSS
+Bugs: [#174](https://github.com/scour-project/scour/issues/174)
 
+CSS-Support is not supported, but in most cases scour will process also SVG files containing CSS right.
+
+If you scour a svg-file with CSS you should add following options for workaround on the save side:
+> --keep-unreferenced-defs --disable-style-to-xml --disable-simplify-colors
+
+- `--keep-unreferenced-defs` [#155](https://github.com/scour-project/scour/issues/155)
+- `--disable-style-to-xml` [#176](https://github.com/scour-project/scour/issues/176#issuecomment-372061412)
+- `--disable-simplify-colors` [#221](https://github.com/scour-project/scour/issues/221#issue-379463658)
+
+Do **not** use following options:
+- --enable-id-stripping [#164](https://github.com/scour-project/scour/issues/164)
+- --shorten-ids [#164](https://github.com/scour-project/scour/issues/164)
+
+Bugs:
+- [#174](https://github.com/scour-project/scour/issues/174) Add support for global CSS and add proper CSS parsing 
+
+----
 # Bugreporting
 
 If scour breaks a file you might should start with a save-mode-run:
