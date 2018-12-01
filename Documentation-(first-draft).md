@@ -197,10 +197,14 @@ If the file is just for viewing and not for further editing you can `--remove-ti
 **remove `<metadata>` elements (which may contain license/author information etc.)**
 
 No Bugs known.
+Enhancements: [#222](https://github.com/scour-project/scour/issues/222)
 
 Removing metadata might be a copyright infringement, since metadata should contain information about the authors the license, the rights, the permission, the source, the creation date,… .
-Inkscape always saves metadata, even if it is empty, in such cases it is save to `--remove-metadata`.
+Inkscape always saves metadata, even if it is empty. In such cases it is save to `--remove-metadata`.
 `--remove-metadata` is necessary to get a [W3C-SVG-DTD-valid]( https://validator.w3.org/) SVG-file.
+
+Enhancements:
+- [#222](https://github.com/scour-project/scour/issues/222) only remove metadata if empty, otherwise it might be a copyright violation
 
 ## --remove-descriptive-elements
 **remove `<title>`, `<desc>` and `<metadata>` elements**
