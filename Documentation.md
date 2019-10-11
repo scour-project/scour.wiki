@@ -58,9 +58,6 @@ Reducing the significant digits might lead to
 ##     --disable-simplify-colors
 **won't convert colors to #RRGGBB format**
 
-Using `--disable-simplify-colors` should not lead to any Bug.
-Bugs known if not defined: [#221](https://github.com/scour-project/scour/issues/221)
-
 Simplify colors converts the definition of the colors in the source code:<br />
 `white`->`#fff`<br />
 `yellow`->`#ff0`<br />
@@ -71,17 +68,38 @@ If you prefer keeping color-names you can use `--disable-simplify-colors`.
 
 However `aqua`,`gray`,`navy`,`silver`,`green`,`olive`,`teal`,`blue`,`lime`,`purple`,`maroon`,`red`,`cyan` are always kept the same by scour since converting does not reduce file-size.
 
+### Example (if not disabled)
+```svg
+<svg xmlns="http://www.w3.org/2000/svg">
+ <rect width="100%" height="100%" fill="#FF0000" stroke="fuchsia"/>
+</svg>
+```
+```svg
+<svg xmlns="http://www.w3.org/2000/svg">
+ <rect width="100%" height="100%" fill="#f00" stroke="#f0f"/>
+</svg>
+```
+
 Bugs:
 - [#221](https://github.com/scour-project/scour/issues/221) simplify-colors removes default value (overwrites CSS)
 
 ##    --disable-style-to-xml
 **won't convert styles into XML attributes**
 
-Using `--disable-style-to-xml` should not lead to any Bug.
-Currently known Bugs without `--disable-style-to-xml`: [#176](https://github.com/scour-project/scour/issues/176) (->CSS: [#174](https://github.com/scour-project/scour/issues/174)); [#221](https://github.com/scour-project/scour/issues/221)
-
 Per default scour converts style (f.e. ` style="fill:#ffff00;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.5"`) to xml-attributes (f.e. ` fill="#ff0" fill-rule="evenodd" stroke="#fff" stroke-width=".5"`) this can increase or decrease file-size.
 This can be disabled using `--disable-style-to-xml`.
+
+### Example
+```svg
+<svg xmlns="http://www.w3.org/2000/svg">
+ <rect x="14" y="23" width="200" height="50" style="fill:#ffff00;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.5"/>
+</svg>
+```
+```svg
+<svg xmlns="http://www.w3.org/2000/svg">
+ <rect x="14" y="23" width="200" height="50" fill="#ff0" fill-rule="evenodd" stroke="#fff" stroke-width=".5"/>
+</svg>
+```
 
 Bugs:
 - [#176](https://github.com/scour-project/scour/issues/176) (->CSS: [#174](https://github.com/scour-project/scour/issues/174)) If `<style type="text/css">` is available, this can lead to change of the rendering if conflicting attribute-values are defined in `style=` an in ´<style`.
@@ -90,11 +108,24 @@ Bugs:
 ##    --disable-group-collapsing
 **won't collapse `<g>` elements**
 
-Currently no Bugs known.<br/>
-Enhancements: [#124](https://github.com/scour-project/scour/issues/124); [#130](https://github.com/scour-project/scour/issues/130); [#215](https://github.com/scour-project/scour/issues/215); [#216](https://github.com/scour-project/scour/issues/216)
-
 Group-collapsing will reduce file-size.
 Disabling group-collapsing keeps existing groups as they are. This option should be used if you want that grouped objects, are kept grouped. (f.e. That you can move them together)
+
+### Example (if not disabled)
+```svg
+<svg xmlns="http://www.w3.org/2000/svg">
+ <text font-size="12pt" font-family="Liberation Sans,Arial,Nimbus Sans L,Helvetica,sans-serif" y="10">erste Zeile</text>
+ <text font-size="12pt" font-family="Liberation Sans,Arial,Nimbus Sans L,Helvetica,sans-serif" y="20">2nd line</text>
+</svg>
+```
+```svg
+<svg xmlns="http://www.w3.org/2000/svg">
+ <g font-size="12pt" font-family="Liberation Sans,Arial,Nimbus Sans L,Helvetica,sans-serif">
+  <text y="10">erste Zeile</text>
+  <text y="20">zweite Zeile</text>
+ </g>
+</svg>
+```
 
 Enhancements:
 - [#124](https://github.com/scour-project/scour/issues/124) collapse multiple `<g>` elements
@@ -105,12 +136,25 @@ Enhancements:
 ##    --create-groups
 **create `<g>` elements for runs of elements with identical attributes**
 
-Currently no Bugs knows.
-But some Renderer might render it wrongly afterwards [#196](https://github.com/scour-project/scour/issues/196)
-Enhancements: [#204](https://github.com/scour-project/scour/issues/204)
-
 Create-groups will reduce file-size in most cases.
 Example if a file has hundreds of green `<line`s it does not make sense to define every line with ` stroke=”green”`, therefore scour creates a `<g`roup that everything within that group is rendered ` stroke=”green”` and therefore has only to be defined once, this has also the advantage that changing the color of those lines can easily be done just by changing one value and it reduces the file-size.
+
+### Example: (if enabled)
+```svg
+<svg xmlns="http://www.w3.org/2000/svg">
+ <text font-size="12pt" font-family="Liberation Sans,Arial,Nimbus Sans L,Helvetica,sans-serif" y="10">erste Zeile</text>
+ <text font-size="12pt" font-family="Liberation Sans,Arial,Nimbus Sans L,Helvetica,sans-serif" y="20">zweite Zeile</text>
+</svg>
+```
+```svg
+<svg xmlns="http://www.w3.org/2000/svg">
+ <g font-size="12pt" font-family="Liberation Sans,Arial,Nimbus Sans L,Helvetica,sans-serif">
+  <text y="10">erste Zeile</text>
+  <text y="20">zweite Zeile</text>
+ </g>
+</svg>
+```
+
 
 Problems and Enhancements:
 - [#196](https://github.com/scour-project/scour/issues/196) wrong rendering by Chrome when `--create-groups` is chosen.
