@@ -159,6 +159,7 @@ Example if a file has hundreds of green `<line`s it does not make sense to defin
 Problems and Enhancements:
 - [#196](https://github.com/scour-project/scour/issues/196) wrong rendering by Chrome when `--create-groups` is chosen.
 - [#204](https://github.com/scour-project/scour/issues/204) no grouping occours
+- [#258](https://github.com/scour-project/scour/issues/258) style not grouped
 
 ##    --keep-editor-data
 **won't remove _Inkscape_, _Sodipodi_, _Adobe Illustrator_ or _Sketch_ elements and attributes**
