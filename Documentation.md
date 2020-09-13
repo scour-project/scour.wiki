@@ -457,7 +457,6 @@ If scour breaks a file you might should start with a save-mode-run:
     scour -i input.svg -o output.svg --disable-simplify-colors --disable-style-to-xml  --disable-group-collapsing --keep-editor-data --keep-unreferenced-defs --protect-ids-noninkscape  --disable-embed-rasters --set-precision=8 --set-c-precision=8
 
 Bugs occouring in the save-mode:
-* [#198](https://github.com/scour-project/scour/issues/198) [#202](https://github.com/scour-project/scour/issues/202) objects disappear
 * [#211](https://github.com/scour-project/scour/issues/211) a part of the path gets a black fill
 * [#157](https://github.com/scour-project/scour/issues/157) CSS-Problem: removement of default value
 
