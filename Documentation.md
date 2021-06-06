@@ -459,6 +459,8 @@ If scour breaks a file you might should start with a save-mode-run:
 Bugs occouring in the save-mode:
 * [#211](https://github.com/scour-project/scour/issues/211) a part of the path gets a black fill
 * [#157](https://github.com/scour-project/scour/issues/157) CSS-Problem: removement of default value
+* [#276](https://github.com/scour-project/scour/issues/276) removes fill in text
+* [#281](https://github.com/scour-project/scour/issues/281) text-anchor="start" removed in defs
 
 If you see another bug can report a [new issue](https://github.com/scour-project/scour/issues/new)
 
