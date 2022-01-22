@@ -167,7 +167,7 @@ Problems and Enhancements:
 
 Currently no Bugs know.
 
-`--keep-editor-data` are generally elements which are not rendered, they are used for editing (f.e help for aligning elements in editor), such as: ` <sodipodi:guide`s or ` <inkscape:grid`s.
+`--keep-editor-data` are generally elements which are not rendered, they are used for editing (f.e help for aligning elements in editor), such as: ` <sodipodi:guide`s or ` <inkscape:grid`s or ` inkscape:groupmode="layer" inkscape:label="Layer 1"`.
 If you want to publish a picture you should remove those data and it reduces the file-size and makes the file SVG-DTD-valid, but if you prefer to edit the file further you should keep the editor data, also it won’t be a [W3C-SVG-DTD-valid]( https://validator.w3.org/) SVG-file. 
 
 ##    --keep-unreferenced-defs
